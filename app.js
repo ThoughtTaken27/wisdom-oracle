@@ -470,7 +470,7 @@ void main(){
   float wid = .05 + .3 * hh;
   float cone = smoothstep(wid, wid * .15, dperp) * smoothstep(.0, .35, hh) * (1. - smoothstep(1.05, 1.6, hh));
   float ang = atan(uv.x - top.x, top.y - uv.y);
-  float rays = .55 + .45 * noise(vec2(ang * 38., uTime * .12)) * noise(vec2(ang * 11. + 3., -uTime * .07));
+  float rays = .6 + .4 * smoothstep(.15, .85, noise(vec2(ang * 9., uTime * .08)) * .6 + noise(vec2(ang * 4. + 3., -uTime * .05)) * .4);
   col += vec3(1., .85, .6) * cone * (.07 + .09 * f + .08 * silk) * rays * 1.25;
   float pool = exp(-pow(length((uv - uLight - vec2(0., -.2)) * vec2(1., 2.6)) * 1.5, 2.));
   col += vec3(.95, .74, .44) * pool * .09;

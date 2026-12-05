@@ -1,4 +1,4 @@
-const VERSION = 'wo-v2';
+const VERSION = 'wo-v3';
 const ASSETS = [
   './', './index.html', './styles.css', './app.js', './quotes.js', './manifest.webmanifest',
   './fonts/cormorant-500.woff2', './fonts/cormorant-600.woff2',
