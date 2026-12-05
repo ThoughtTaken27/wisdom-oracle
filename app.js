@@ -4,6 +4,8 @@ import { QUOTES } from './quotes.js';
    Wisdom Oracle: holographic scratch cards
    ========================================================================= */
 
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
 const $ = (s) => document.querySelector(s);
 const clamp = (v, a = -1, b = 1) => Math.min(b, Math.max(a, v));
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -1064,7 +1066,6 @@ async function boot() {
     busy = false;
   }
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 boot();
 
