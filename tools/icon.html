@@ -1,0 +1,69 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>body{margin:0;background:#222;display:flex;gap:16px;flex-wrap:wrap;padding:16px}canvas{width:256px;height:256px;border-radius:40px}</style></head>
+<body>
+<script>
+const rand = (a, b) => a + Math.random() * (b - a);
+function seeded(s){ return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+function draw(size, maskable) {
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const x = c.getContext('2d'); const S = size / 1024; x.scale(S, S);
+  const R = seeded(7);
+  // background: ink with a cool teal bloom
+  x.fillStyle = '#06070a'; x.fillRect(0, 0, 1024, 1024);
+  const bg = x.createRadialGradient(512, 470, 40, 512, 512, 720);
+  bg.addColorStop(0, '#11292c'); bg.addColorStop(0.55, '#0a1214'); bg.addColorStop(1, '#06070a');
+  x.fillStyle = bg; x.fillRect(0, 0, 1024, 1024);
+  // tiny stars
+  for (let i = 0; i < 70; i++) { x.fillStyle = `rgba(255,240,210,${0.15 + R() * 0.5})`; const s = 2 + R() * 3; x.beginPath(); x.arc(R() * 1024, R() * 1024, s, 0, 7); x.fill(); }
+  // card
+  const k = maskable ? 0.74 : 0.9;
+  x.save(); x.translate(512, 520); x.rotate(-0.12); x.scale(k, k);
+  const w = 520, h = 728, r = 54;
+  x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 60; x.shadowOffsetY = 30;
+  x.beginPath(); x.roundRect(-w / 2, -h / 2, w, h, r); x.fillStyle = '#0d0f14'; x.fill();
+  x.shadowColor = 'transparent';
+  x.save(); x.clip();
+  const g = x.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
+  ['#4f3612', '#a57d35', '#f3dc99', '#b38b3f', '#fae7b0', '#8c6827', '#d9b768', '#5d4216'].forEach((col, i, a) => g.addColorStop(i / (a.length - 1), col));
+  x.fillStyle = g; x.fillRect(-w / 2, -h / 2, w, h);
+  // holo film
+  x.globalCompositeOperation = 'color-dodge'; x.globalAlpha = .32;
+  const hg = x.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
+  ['#ff7aa8', '#ffd47a', '#8dffc0', '#7ad8ff', '#a99cff', '#ff7aa8', '#ffd47a', '#8dffc0'].forEach((col, i, a) => hg.addColorStop(i / (a.length - 1), col));
+  x.fillStyle = hg; x.fillRect(-w / 2, -h / 2, w, h);
+  x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+  // guilloche
+  for (const [col, off] of [['rgba(58,38,8,.4)', 2], ['rgba(255,244,210,.5)', 0]]) {
+    x.strokeStyle = col; x.lineWidth = 2;
+    for (let j = 0; j < 40; j++) { const a = j / 40 * Math.PI * 2; x.beginPath(); x.arc(Math.cos(a) * 92 + off, -40 + Math.sin(a) * 92 + off, 120, 0, 7); x.stroke(); }
+  }
+  // frame
+  x.lineWidth = 3; x.strokeStyle = 'rgba(255,244,210,.55)'; x.beginPath(); x.roundRect(-w / 2 + 30, -h / 2 + 30, w - 60, h - 60, 28); x.stroke();
+  // star medallion
+  const star = (cx, cy, Ro, Ri, n) => { x.beginPath(); for (let i = 0; i <= n * 2; i++) { const a = i / (n * 2) * Math.PI * 2 - Math.PI / 2, rr = i % 2 ? Ri : Ro; i ? x.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr) : x.moveTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } x.closePath(); };
+  star(4, -36, 70, 24, 8); x.fillStyle = 'rgba(55,36,8,.55)'; x.fill();
+  star(0, -40, 70, 24, 8); const sg = x.createLinearGradient(-70, -110, 70, 30); sg.addColorStop(0, '#fff6d6'); sg.addColorStop(1, '#c9a24f'); x.fillStyle = sg; x.fill();
+  // scratched swoosh revealing the dark face with lines of "text"
+  x.save();
+  x.beginPath();
+  const pts = []; for (let i = 0; i <= 40; i++) { const t = i / 40; pts.push([-w / 2 - 20 + t * (w + 40), 170 + Math.sin(t * 3.4) * 50 - t * 40]); }
+  pts.forEach(([px, py], i) => i ? x.lineTo(px, py - 52 - R() * 10) : x.moveTo(px, py - 52));
+  for (let i = pts.length - 1; i >= 0; i--) { const [px, py] = pts[i]; x.lineTo(px, py + 52 + R() * 10); }
+  x.closePath(); x.fillStyle = '#0c0e13'; x.fill();
+  x.clip();
+  x.fillStyle = 'rgba(240,226,196,.85)';
+  for (let row = 0; row < 3; row++) { const y = 110 + row * 38; x.beginPath(); x.roundRect(-150 + row * 30, y, 300 - row * 60, 12, 6); x.fill(); }
+  x.restore();
+  x.restore();
+  x.lineWidth = 2; x.strokeStyle = 'rgba(242,214,143,.5)'; x.beginPath(); x.roundRect(-w / 2, -h / 2, w, h, r); x.stroke();
+  x.restore();
+  return c;
+}
+const jobs = [['icon-512.png', 512, false], ['icon-192.png', 192, false], ['maskable-512.png', 512, true], ['apple-touch-icon.png', 180, false]];
+window.done = Promise.all(jobs.map(async ([name, size, m]) => {
+  const c = draw(size, m); document.body.append(c);
+  const r = await fetch('/__save?name=' + name, { method: 'POST', body: c.toDataURL('image/png') });
+  return name + ':' + r.status;
+}));
+</script>
+</body></html>

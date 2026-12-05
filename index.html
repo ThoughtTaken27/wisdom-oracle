@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#06070a">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Scratch a holographic card to reveal a line of wisdom.">
+  <title>Wisdom Oracle</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="fonts/cormorant-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/cormorant-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="top">
+      <div class="meta">
+        <p id="date" class="date">Today</p>
+        <div class="chrome">
+          <button id="install" class="chip-btn" hidden aria-label="Install app">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+            <span>Install</span>
+          </button>
+          <button id="sound" class="round-btn small" aria-label="Turn sound off" aria-pressed="true">
+            <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.5h3l4.5-4v13l-4.5-4h-3z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg>
+            <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.5h3l4.5-4v13l-4.5-4h-3z"/><path d="m16 9.5 5 5m0-5-5 5"/></svg>
+          </button>
+        </div>
+      </div>
+      <h1 class="title">Wisdom of the Day</h1>
+    </header>
+
+    <section class="stage">
+      <div class="slot" id="slot">
+        <div class="dial" id="dial" aria-hidden="true"></div>
+        <div class="deck" aria-hidden="true"><span></span><span></span></div>
+        <article class="card" id="card" aria-live="polite">
+          <div class="face" id="face">
+            <div class="frame" aria-hidden="true"></div>
+            <p class="num" id="num">I</p>
+            <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.5l1.9 6.4 5.5-3.8-3.8 5.5 6.4 1.9-6.4 1.9 3.8 5.5-5.5-3.8L12 22.5l-1.9-6.4-5.5 3.8 3.8-5.5L2 12.5l6.4-1.9-3.8-5.5 5.5 3.8z"/></svg></span>
+            <div class="face-inner">
+              <blockquote class="quote" id="quote"></blockquote>
+              <span class="rule" aria-hidden="true"></span>
+              <p class="author" id="author"></p>
+              <p class="source" id="source"></p>
+            </div>
+          </div>
+          <canvas class="foil" id="foil" tabindex="0" role="button"
+            aria-label="Foil covering today's card. Scratch it, or press Enter to reveal."></canvas>
+          <div class="sheen" aria-hidden="true"></div>
+          <div class="rim" aria-hidden="true"></div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="actions">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <p class="hint" id="hint">Tilt your phone to catch the light</p>
+      <div class="bar">
+        <button id="openCollection" class="round-btn" aria-label="Open your collection">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3.5" width="12" height="15" rx="2.5"/><path d="M4.5 7v11.5a2 2 0 0 0 2 2H15"/></svg>
+        </button>
+        <button id="draw" class="primary-btn">Draw another</button>
+        <button id="share" class="round-btn" aria-label="Share this quote" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17.5" cy="5.5" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="m8.7 10.7 6.6-3.9M8.7 13.3l6.6 3.9"/></svg>
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <div class="ring" id="ring" hidden aria-hidden="true"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <section class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head" id="sheetHead">
+      <span class="handle" aria-hidden="true"></span>
+      <div class="sheet-title-row">
+        <h2 id="sheetTitle">Your collection</h2>
+        <p id="sheetCount" class="sheet-count"></p>
+      </div>
+      <button id="closeSheet" class="round-btn small" aria-label="Close collection">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg>
+      </button>
+    </div>
+    <ol class="list" id="list"></ol>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
