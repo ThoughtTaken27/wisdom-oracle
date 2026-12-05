@@ -453,7 +453,7 @@ void main(){
   vec2 r = vec2(fbm(p + 3.2*q + vec2(1.7, 9.2) + t*1.4), fbm(p + 3.2*q + vec2(8.3, 2.8) - t));
   float f = fbm(p + 2.4*r);
   float band = abs(fract(f*7. + t*1.5) - .5);
-  float silk = smoothstep(.05, .0, band) * smoothstep(.3, .78, f);
+  float silk = smoothstep(.22, .0, band) * smoothstep(.35, .8, f);
   vec3 ink  = vec3(.012, .016, .026);
   vec3 deep = vec3(.015, .11, .13);
   vec3 dusk = vec3(.17, .085, .035);
@@ -461,9 +461,7 @@ void main(){
   float neb = smoothstep(.2, 1., f);
   vec3 col = mix(ink, deep, neb * .95);
   col = mix(col, dusk, smoothstep(.5, .95, r.y) * .6);
-  col += gold * silk * (.16 + .22*r.x);
-  float fine = smoothstep(.025, .0, abs(fract(f*23. - t*3.) - .5)) * smoothstep(.45, .85, f);
-  col += vec3(.55, .85, .8) * fine * .05;
+  col += gold * silk * silk * (.07 + .09*r.x);
   // spotlight from above onto the card, made dusty by the same noise field
   vec2 top = vec2(uLight.x * .35 - uTilt.x * .05, .78);
   vec2 ba = uLight - top;
